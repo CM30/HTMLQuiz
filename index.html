@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Many HTML Elements Can You Remember?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/quiz.css">
+</head>
+<body>
+  <main class="quiz-wrap">
+    <header class="quiz-header">
+      <div class="quiz-eyebrow">Memory Challenge</div>
+      <h1 class="quiz-title">How Many HTML Elements Can You Remember?</h1>
+      <p class="quiz-subtitle">
+        Type element names and press Enter or Guess. Each correct answer appears as a
+        <span class="tag-pill">&lt;tag&gt;</span> below.
+        Press Give Up when you're done to reveal the rest.
+      </p>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="num-guessed">0</div>
+        <div class="stat-label">Guessed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="num-left">—</div>
+        <div class="stat-label">Remaining</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="num-total">—</div>
+        <div class="stat-label">Total</div>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="input-row" id="input-section">
+      <input
+        id="tag-input"
+        type="text"
+        placeholder="e.g. div, span, header…"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Enter an HTML element name"
+      />
+      <button class="btn btn-primary" id="btn-guess" onclick="handleGuess()">Guess</button>
+      <button class="btn btn-danger" id="btn-giveup" onclick="giveUp()">Give Up</button>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="tags-section">
+      <div class="tags-label" id="tags-label">Your guesses so far</div>
+      <div class="tags-grid" id="tags-grid"></div>
+    </div>
+  </main>
+
+  <script src="assets/quiz.js">
+  </script>
+</body>
+</html>
